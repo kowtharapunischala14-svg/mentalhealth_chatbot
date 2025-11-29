@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatbot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="main-bg">
+
+  {% include 'nav.html' %}
+
+  <div style="display:flex; justify-content:center; margin-top:20px;">
+    <div class="chat-container" role="region" aria-label="Chat">
+      <div class="chat-header">Chatbot</div>
+
+      <div id="chat-box" class="chat-box" tabindex="0" aria-live="polite">
+      </div>
+
+      <div class="input-area">
+        <input type="text" id="user-input" placeholder="Type a message..." autocomplete="off" />
+        <button id="send-btn" aria-label="Send message">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

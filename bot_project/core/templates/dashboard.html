@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Chatbot</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="main-bg">
+
+  {% include 'nav.html' %}
+
+  <!-- DASHBOARD -->
+  <div class="dashboard-container">
+    <div class="dash-header">
+      <h2>Hi, {{ user.username }}</h2>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card">
+        <h3>Chat</h3>
+        <p>Start a chat with your AI assistant.</p>
+        <a href="{% url 'chatbot' %}"><button>Start Chat</button></a>
+      </div>
+
+      <div class="dash-card">
+        <h3>Profile</h3>
+        <p>View and manage your profile details.</p>
+        <a href="{% url 'profile' %}"><button>View Profile</button></a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

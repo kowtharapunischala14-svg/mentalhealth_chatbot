@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile | Chatbot</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="main-bg">
+
+  {% include 'nav.html' %}
+
+  <div class="page-center">
+    <section class="profile-card" role="region" aria-label="User profile">
+      <div class="profile-inner">
+        <div class="profile-avatar">
+          {% if user.profile.photo %}
+            <img src="{{ user.profile.photo.url }}" alt="{{ user.username }} profile photo">
+          {% else %}
+            <div class="avatar-fallback" aria-hidden="true">👤</div>
+          {% endif %}
+        </div>
+
+        <h2 class="profile-name">{{ user.username }}</h2>
+        <p class="profile-email">Email: {{ user.email }}</p>
+
+        <div class="profile-actions">
+          <a href="{% url 'edit-profile' %}" class="btn primary">Edit Profile</a>
+          <a href="{% url 'dashboard' %}" class="btn secondary">Back to Dashboard</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

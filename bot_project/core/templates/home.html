@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="main-bg">
+
+  {% include 'nav.html' %}
+
+  <div class="home-container">
+    <h1 class="title">Welcome to ChatBot</h1>
+    <p class="subtitle">Your smart assistant awaits</p>
+
+    {% if not user.is_authenticated %}
+      <a href="{% url 'login' %}"><button class="primary-btn">Get Started</button></a>
+    {% else %}
+      <a href="{% url 'dashboard' %}"><button class="primary-btn">Go to Dashboard</button></a>
+    {% endif %}
+  </div>
+
+  <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

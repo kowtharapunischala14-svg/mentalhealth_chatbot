@@ -1,0 +1,51 @@
+{% load static %}
+<nav class="nav-bar" role="navigation" aria-label="Main navigation">
+
+  <div class="nav-inner">
+
+    <!-- LEFT: BRAND -->
+    <div class="nav-left">
+      <a href="{% url 'home' %}" class="nav-brand">MyChat</a>
+    </div>
+
+    <!-- HAMBURGER (Mobile Only) -->
+    <button class="nav-hamburger" id="nav-toggle" onclick="toggleMenu()"
+            aria-label="Toggle navigation" aria-expanded="false">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+    <!-- RIGHT MENU -->
+    <div class="nav-right" id="navMenu">
+
+      {% if user.is_authenticated %}
+
+        <a href="{% url 'home' %}" class="nav-btn">Home</a>
+        <a href="{% url 'dashboard' %}" class="nav-btn">Dashboard</a>
+        <a href="{% url 'profile' %}" class="nav-btn">Profile</a>
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+
+      {% else %}
+        <a href="{% url 'home' %}" class="nav-btn">Home</a>
+        <a href="{% url 'login' %}" class="nav-btn">Login</a>
+        <a href="{% url 'signup' %}" class="nav-btn">Signup</a>
+      {% endif %}
+
+    </div>
+  </div>
+</nav>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("navMenu");
+    const btn = document.getElementById("nav-toggle");
+
+    menu.classList.toggle("show");
+    btn.classList.toggle("active");
+
+    // accessibility helper
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!expanded));
+}
+</script>
